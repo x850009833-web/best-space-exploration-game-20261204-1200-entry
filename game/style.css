@@ -1,0 +1,145 @@
+/* Starfall Survey — interface styling. Deep-space palette, glass panels, amber accents. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #03050c; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #dfe9ff;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+#stage { position: relative; width: 1280px; height: 800px; max-width: 100vw; max-height: 100vh; }
+#game { width: 100%; height: 100%; display: block; background: #050914; }
+.hidden { display: none !important; }
+
+/* ---- HUD top bar ---- */
+#hud {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; gap: 22px; align-items: center; justify-content: center;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, rgba(4,8,20,0.88), rgba(4,8,20,0.35) 80%, transparent);
+  pointer-events: none; z-index: 5;
+}
+.hud-group { display: flex; align-items: center; gap: 7px; }
+.hud-label { font-size: 11px; letter-spacing: 0.14em; color: #8fb0d8; font-weight: 700; }
+.hud-num { font-size: 19px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+.hud-num.small { font-size: 13px; color: #cfe2ff; }
+.bar {
+  display: inline-block; width: 110px; height: 10px;
+  background: rgba(255,255,255,0.14); border-radius: 5px; overflow: hidden;
+}
+.bar-fill { display: block; height: 100%; border-radius: 5px; transition: width 0.15s linear; }
+.bar-fill.fuel { background: linear-gradient(90deg, #ffb347, #ffd76a); }
+.bar-fill.hull { background: linear-gradient(90deg, #57c785, #9be28a); }
+.bar-fill.low { background: linear-gradient(90deg, #ff5e4d, #ff8a5e) !important; }
+#hud-timer.low { color: #ff8a5e; }
+
+/* ---- Panels ---- */
+.panel-title {
+  font-size: 11px; letter-spacing: 0.18em; font-weight: 800; color: #8fb0d8;
+  padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid rgba(143,176,216,0.3);
+}
+#log {
+  position: absolute; top: 56px; right: 14px; width: 340px;
+  background: rgba(5,10,24,0.72); border: 1px solid rgba(127,180,255,0.25);
+  border-radius: 10px; padding: 10px 12px; z-index: 5; pointer-events: none;
+  backdrop-filter: blur(2px);
+}
+#log-list { display: flex; flex-direction: column; gap: 5px; }
+.log-entry { font-size: 12.5px; line-height: 1.4; color: #cfe2ff; }
+.log-time { color: #7d9cc4; font-size: 11px; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.log-discover { color: #ffd76a; font-weight: 600; }
+.log-signal { color: #ff9de2; font-weight: 600; }
+.log-flavor { color: #9db4d4; font-style: italic; }
+
+#minimap-wrap {
+  position: absolute; right: 14px; bottom: 14px;
+  background: rgba(5,10,24,0.72); border: 1px solid rgba(127,180,255,0.25);
+  border-radius: 10px; padding: 8px 10px; z-index: 5; pointer-events: none;
+}
+#minimap { display: block; border-radius: 4px; }
+
+#hint {
+  position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+  font-size: 13.5px; color: #bfe0ff; text-shadow: 0 1px 6px #000;
+  background: rgba(5,10,24,0.55); padding: 6px 14px; border-radius: 20px;
+  z-index: 5; pointer-events: none; white-space: nowrap;
+}
+
+/* ---- Station shop ---- */
+#shop {
+  position: absolute; left: 14px; bottom: 14px; width: 300px;
+  background: rgba(5,10,24,0.85); border: 1px solid rgba(255,215,106,0.4);
+  border-radius: 10px; padding: 10px 12px; z-index: 6;
+}
+.shop-fuel-btn {
+  width: 100%; padding: 9px; margin-bottom: 8px; cursor: pointer;
+  background: #ffd76a; color: #241a05; border: none; border-radius: 7px;
+  font-weight: 800; font-size: 13px;
+}
+.shop-fuel-btn:hover { background: #ffe08a; }
+#shop-list { display: flex; flex-direction: column; gap: 6px; }
+.shop-btn {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  width: 100%; padding: 8px 10px; cursor: pointer; text-align: left;
+  background: rgba(127,180,255,0.12); color: #dfe9ff;
+  border: 1px solid rgba(127,180,255,0.35); border-radius: 7px;
+}
+.shop-btn:hover:not(:disabled) { background: rgba(127,180,255,0.25); }
+.shop-btn:disabled { opacity: 0.45; cursor: default; }
+.shop-name { font-weight: 700; font-size: 13px; }
+.shop-desc { font-size: 11.5px; color: #9db4d4; }
+
+#toast {
+  position: absolute; top: 64px; left: 50%; transform: translateX(-50%);
+  background: rgba(255,215,106,0.95); color: #241a05; font-weight: 700; font-size: 14px;
+  padding: 8px 18px; border-radius: 20px; z-index: 8;
+}
+
+/* ---- Title + debrief overlays ---- */
+#title-screen, #debrief-screen {
+  position: absolute; inset: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(5,9,20,0.25) 0%, rgba(3,5,12,0.82) 100%);
+}
+.title-inner, .debrief-inner { text-align: center; max-width: 620px; padding: 20px; }
+.title-kicker { letter-spacing: 0.35em; font-size: 12px; color: #8fb0d8; font-weight: 700; }
+#title-screen h1 {
+  font-size: 84px; line-height: 0.95; letter-spacing: 0.04em; font-weight: 900;
+  color: #fff; margin: 14px 0 10px;
+  text-shadow: 0 0 34px rgba(127,180,255,0.65), 0 2px 0 rgba(0,0,0,0.4);
+}
+.title-sub { font-size: 17px; color: #cfe2ff; }
+.title-sub em { color: #ffd76a; font-style: normal; font-weight: 700; }
+#title-brief { font-size: 14px; line-height: 1.55; color: #a9c0dd; margin: 16px auto 0; max-width: 520px; }
+.title-controls { display: flex; flex-direction: column; gap: 4px; margin: 18px 0; font-size: 13.5px; color: #9db4d4; }
+.title-controls b { color: #eaf2ff; }
+.big-btn {
+  padding: 14px 42px; font-size: 17px; font-weight: 900; letter-spacing: 0.1em;
+  color: #241a05; background: linear-gradient(180deg, #ffe08a, #ffb347);
+  border: none; border-radius: 10px; cursor: pointer;
+  box-shadow: 0 0 26px rgba(255,179,71,0.45);
+}
+.big-btn:hover { filter: brightness(1.08); }
+.title-foot { margin-top: 16px; font-size: 12.5px; color: #7d9cc4; letter-spacing: 0.06em; }
+#debrief-screen h2 {
+  font-size: 52px; font-weight: 900; letter-spacing: 0.04em; color: #fff;
+  text-shadow: 0 0 30px rgba(127,180,255,0.6);
+}
+#debrief-sub { font-size: 15px; color: #cfe2ff; margin: 10px 0 20px; line-height: 1.5; }
+#debrief-stats { display: flex; gap: 14px; justify-content: center; margin-bottom: 16px; flex-wrap: wrap; }
+.stat {
+  display: flex; flex-direction: column; gap: 2px; min-width: 92px;
+  background: rgba(127,180,255,0.1); border: 1px solid rgba(127,180,255,0.3);
+  border-radius: 10px; padding: 12px 10px;
+}
+.stat-num { font-size: 26px; font-weight: 900; color: #ffd76a; }
+.stat-label { font-size: 10.5px; letter-spacing: 0.12em; color: #8fb0d8; font-weight: 700; }
+.debrief-discoveries { font-size: 13.5px; color: #9be28a; margin-bottom: 20px; line-height: 1.5; }
+
+/* Small screens: shrink the stage, keep the log readable. */
+@media (max-width: 900px) {
+  #log { width: 260px; }
+  #title-screen h1 { font-size: 56px; }
+  #debrief-screen h2 { font-size: 38px; }
+}
+button:focus-visible { outline: 2px solid #7fd4ff; outline-offset: 2px; }

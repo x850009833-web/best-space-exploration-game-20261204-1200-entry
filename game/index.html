@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Starfall Survey — a space exploration game. Pilot the Kestrel, chart six worlds of the Veridian Reach, and bring the survey home.">
+<link rel="icon" href="data:,">
+<title>Starfall Survey — Chart the Veridian Reach</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <!-- Top HUD bar -->
+  <div id="hud" class="hidden">
+    <div class="hud-group">
+      <span class="hud-label">DATA</span><span id="hud-data" class="hud-num">0</span>
+    </div>
+    <div class="hud-group">
+      <span class="hud-label">FUEL</span>
+      <span class="bar"><span id="hud-fuel-bar" class="bar-fill fuel"></span></span>
+      <span id="hud-fuel-text" class="hud-num small">100 / 100</span>
+    </div>
+    <div class="hud-group">
+      <span class="hud-label">HULL</span>
+      <span class="bar"><span id="hud-hull-bar" class="bar-fill hull"></span></span>
+      <span id="hud-hull-text" class="hud-num small">100%</span>
+    </div>
+    <div class="hud-group">
+      <span class="hud-label">ORE</span><span id="hud-ore" class="hud-num">20</span>
+    </div>
+    <div class="hud-group">
+      <span class="hud-label">TIME</span><span id="hud-timer" class="hud-num">06:00</span>
+    </div>
+    <div class="hud-group">
+      <span class="hud-label">CHARTED</span><span id="hud-charted" class="hud-num">0 / 6</span>
+    </div>
+  </div>
+
+  <!-- Survey log -->
+  <div id="log" class="hidden">
+    <div class="panel-title">SURVEY LOG</div>
+    <div id="log-list"></div>
+  </div>
+
+  <!-- Minimap star chart -->
+  <div id="minimap-wrap">
+    <div class="panel-title">STAR CHART</div>
+    <canvas id="minimap" width="200" height="150"></canvas>
+  </div>
+
+  <!-- Controls hint -->
+  <div id="hint"></div>
+
+  <!-- Station shop -->
+  <div id="shop" class="hidden">
+    <div class="panel-title">HAVEN STATION — DOCKED</div>
+    <button id="shop-fuel" class="shop-fuel-btn">⛽ Refuel — 1 ORE = 6 FUEL</button>
+    <div id="shop-list"></div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <!-- Title screen -->
+  <div id="title-screen">
+    <div class="title-inner">
+      <div class="title-kicker">A SURVEY OF THE UNMAPPED</div>
+      <h1>STARFALL<br>SURVEY</h1>
+      <div class="title-sub">Pilot the survey ship <em>Kestrel</em> through the Veridian Reach</div>
+      <p id="title-brief"></p>
+      <div class="title-controls">
+        <div><b>WASD / ←↑→↓</b> thrust &amp; steer</div>
+        <div><b>SPACE / E</b> hold to scan a planet</div>
+        <div><b>CLICK</b> set a nav marker · <b>M</b> mute · <b>R</b> restart</div>
+      </div>
+      <button id="start-btn" class="big-btn">LAUNCH SURVEY</button>
+      <div class="title-foot">6 worlds · 2 hidden anomalies · 1 star that bites back</div>
+    </div>
+  </div>
+
+  <!-- Debrief / game over -->
+  <div id="debrief-screen" class="hidden">
+    <div class="debrief-inner">
+      <h2 id="debrief-title">MISSION DEBRIEF</h2>
+      <p id="debrief-sub"></p>
+      <div id="debrief-stats"></div>
+      <div id="debrief-log"></div>
+      <button id="again-btn" class="big-btn">FLY AGAIN</button>
+      <div class="title-foot">Press ENTER to fly again</div>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+<script>
+  // Buttons are wired here so the module stays the single game entry point.
+  document.getElementById('start-btn').addEventListener('click', () => {
+    if (window.__starfall) window.__starfall.start();
+  });
+  document.getElementById('again-btn').addEventListener('click', () => {
+    if (window.__starfall) window.__starfall.start();
+  });
+</script>
+</body>
+</html>
